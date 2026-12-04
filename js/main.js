@@ -294,6 +294,38 @@
     });
   }
 
+  /** Theme Toggle (Light / Dark) */
+  function setupThemeToggle() {
+    const toggle = document.getElementById("theme-toggle");
+    const themeMeta = document.getElementById("theme-color-meta");
+    if (!toggle) return;
+
+    function applyTheme(theme) {
+      const isDark = theme === "dark";
+      if (isDark) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      } else {
+        document.documentElement.removeAttribute("data-theme");
+      }
+      toggle.setAttribute("aria-pressed", String(isDark));
+      toggle.setAttribute("aria-label", isDark ? "Switch to light theme" : "Switch to dark theme");
+      if (themeMeta) {
+        themeMeta.setAttribute("content", isDark ? "#071310" : "#f8faf8");
+      }
+    }
+
+    const current = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+    applyTheme(current);
+
+    toggle.addEventListener("click", () => {
+      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      applyTheme(next);
+      try {
+        localStorage.setItem("portfolio-theme", next);
+      } catch (e) {}
+    });
+  }
+
   /** Footer Year */
   function setCurrentYear() {
     const yearNode = document.getElementById("current-year");
@@ -315,5 +347,6 @@
   renderContactLinks();
   setupCopyEmail();
   setupMobileNav();
+  setupThemeToggle();
   setCurrentYear();
 })();

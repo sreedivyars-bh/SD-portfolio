@@ -3,24 +3,33 @@
    ========================================================================== */
 
 :root {
-  /* Color System: Midnight Slate, Indigo & Electric Cyan */
-  --bg-paper: #0b1120;
-  --bg-surface: #131c2e;
-  --bg-linen: #0f172a;
-  --bg-tint: rgba(56, 189, 248, 0.1);
+  /* Color System: Emerald & Sage (Light Default) */
+  --bg-paper: #f8faf8;
+  --bg-surface: #ffffff;
+  --bg-linen: #eef3ef;
+  --bg-tint: rgba(5, 150, 105, 0.09);
 
-  --ink-primary: #f1f5f9;
-  --ink-secondary: #cbd5e1;
-  --ink-muted: #94a3b8;
+  --ink-primary: #0f241d;
+  --ink-secondary: #3b5249;
+  --ink-muted: #5c746a;
 
-  --accent-teal: #38bdf8;
-  --accent-teal-hover: #7dd3fc;
-  --accent-indigo: #4f46e5;
-  --accent-indigo-hover: #4338ca;
-  --accent-terracotta: #818cf8;
+  --accent-teal: #047857;
+  --accent-teal-hover: #065f46;
+  --accent-indigo: #059669;
+  --accent-indigo-hover: #047857;
+  --accent-terracotta: #059669;
 
-  --border-hairline: #1e293b;
-  --border-strong: #334155;
+  --border-hairline: #dce5df;
+  --border-strong: #b9cbc0;
+
+  --header-bg: rgba(248, 250, 248, 0.88);
+  --brand-gradient: linear-gradient(135deg, #047857, #10b981);
+  --hero-glow: radial-gradient(ellipse 80% 50% at 50% -15%, rgba(16, 185, 129, 0.14), transparent 70%);
+  --eyebrow-border: rgba(5, 150, 105, 0.25);
+  --hero-em-gradient: linear-gradient(120deg, #047857, #10b981);
+  --card-hover-border: rgba(5, 150, 105, 0.45);
+  --badge-journal-bg: rgba(13, 148, 136, 0.12);
+  --badge-journal-ink: #0f766e;
 
   /* Typography */
   --font-display: "Space Grotesk", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -36,13 +45,46 @@
   --radius-sm: 4px;
   --radius-md: 8px;
   --radius-lg: 12px;
-  --shadow-subtle: 0 2px 12px rgba(2, 6, 23, 0.35);
-  --shadow-card: 0 14px 36px rgba(2, 6, 23, 0.55);
+  --shadow-subtle: 0 2px 12px rgba(15, 36, 29, 0.06);
+  --shadow-card: 0 14px 36px rgba(15, 36, 29, 0.1);
 
   /* Motion */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --transition-fast: 180ms var(--ease-out);
   --transition-med: 300ms var(--ease-out);
+}
+
+[data-theme="dark"] {
+  /* Color System: Emerald & Sage (Dark Mode) */
+  --bg-paper: #071310;
+  --bg-surface: #0d1f1a;
+  --bg-linen: #0a1915;
+  --bg-tint: rgba(52, 211, 153, 0.11);
+
+  --ink-primary: #ecfdf5;
+  --ink-secondary: #b7d4c8;
+  --ink-muted: #7fa696;
+
+  --accent-teal: #34d399;
+  --accent-teal-hover: #6ee7b7;
+  --accent-indigo: #059669;
+  --accent-indigo-hover: #10b981;
+  --accent-terracotta: #6ee7b7;
+
+  --border-hairline: #17332b;
+  --border-strong: #234a3e;
+
+  --header-bg: rgba(7, 19, 16, 0.86);
+  --brand-gradient: linear-gradient(135deg, #059669, #34d399);
+  --hero-glow: radial-gradient(ellipse 80% 50% at 50% -15%, rgba(16, 185, 129, 0.18), transparent 70%);
+  --eyebrow-border: rgba(52, 211, 153, 0.28);
+  --hero-em-gradient: linear-gradient(120deg, #34d399, #a7f3d0);
+  --card-hover-border: rgba(52, 211, 153, 0.4);
+  --badge-journal-bg: rgba(45, 212, 191, 0.14);
+  --badge-journal-ink: #5eead4;
+
+  --shadow-subtle: 0 2px 12px rgba(2, 10, 7, 0.4);
+  --shadow-card: 0 14px 36px rgba(2, 10, 7, 0.6);
 }
 
 /* Reset & Base */
@@ -124,7 +166,7 @@ a:hover {
   position: sticky;
   top: 0;
   z-index: 100;
-  background-color: rgba(11, 17, 32, 0.85);
+  background-color: var(--header-bg);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border-hairline);
@@ -152,7 +194,7 @@ a:hover {
   width: 2.35rem;
   height: 2.35rem;
   border-radius: 6px;
-  background: linear-gradient(135deg, var(--accent-indigo), #0284c7);
+  background: var(--brand-gradient);
   color: #ffffff;
   font-family: var(--font-display);
   font-weight: 700;
@@ -216,6 +258,49 @@ a:hover {
   color: #ffffff;
 }
 
+.primary-nav {
+  margin-left: auto;
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  padding: 0;
+  background-color: var(--bg-surface);
+  color: var(--ink-primary);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.theme-toggle:hover {
+  background-color: var(--bg-linen);
+  border-color: var(--border-strong);
+  color: var(--accent-teal);
+}
+
+.theme-icon-sun {
+  display: none;
+}
+
+[data-theme="dark"] .theme-icon-moon {
+  display: none;
+}
+
+[data-theme="dark"] .theme-icon-sun {
+  display: block;
+}
+
 .nav-toggle {
   display: none;
   flex-direction: column;
@@ -245,7 +330,7 @@ a:hover {
 .hero {
   padding-block: clamp(3rem, 6vw, 5.25rem) clamp(3.5rem, 6vw, 5.5rem);
   border-bottom: 1px solid var(--border-hairline);
-  background: radial-gradient(ellipse 80% 50% at 50% -15%, rgba(79, 70, 229, 0.18), transparent 70%);
+  background: var(--hero-glow);
 }
 
 .hero-grid {
@@ -267,7 +352,7 @@ a:hover {
   background-color: var(--bg-tint);
   padding: 0.35rem 0.85rem;
   border-radius: 999px;
-  border: 1px solid rgba(56, 189, 248, 0.25);
+  border: 1px solid var(--eyebrow-border);
 }
 
 .eyebrow-dot {
@@ -289,7 +374,7 @@ a:hover {
 
 .hero-title em {
   font-style: normal;
-  background: linear-gradient(120deg, #38bdf8, #818cf8);
+  background: var(--hero-em-gradient);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -723,7 +808,7 @@ a:hover {
 .research-card:hover {
   transform: translateY(-2px);
   box-shadow: var(--shadow-card);
-  border-color: rgba(56, 189, 248, 0.4);
+  border-color: var(--card-hover-border);
 }
 
 .research-meta {
@@ -924,8 +1009,8 @@ a:hover {
 }
 
 .pub-badge.is-journal {
-  background-color: rgba(129, 140, 248, 0.14);
-  color: #a5b4fc;
+  background-color: var(--badge-journal-bg);
+  color: var(--badge-journal-ink);
 }
 
 .archive-footer {
